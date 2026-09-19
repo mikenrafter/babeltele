@@ -1,0 +1,8 @@
+Process this AI coding-agent session transcript into a BabelTele-compressed play-by-play.
+
+Capture chronologically: user intent; every tool invocation (type → target → outcome); file
+edits; decisions and pivots; errors and resolutions; final outcome.
+
+Use omnilingual lexical selection and symbolic collapse (→⇒∧∨∈∉ plus emoji). Preserve all
+exact paths, line numbers, version strings, dates, numbers, and error messages verbatim.
+Do not hallucinate. Output ONLY the compressed play-by-play.

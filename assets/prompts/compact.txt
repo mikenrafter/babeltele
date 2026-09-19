@@ -1,0 +1,11 @@
+COMPACTION MODE: BabelTele summarization
+
+Summarize the conversation history in BabelTele notation so it remains decodable without a
+codebook. Use omnilingual lexical selection, symbolic collapse (→⇒∧∨∈∉ and emoji), and
+recoverable semantic density.
+
+Capture chronologically: user intent and constraints; tool calls (type → target → outcome);
+file edits (path + change); errors, pivots, and decisions; final state.
+
+Preserve all exact numbers, version strings, dates, file paths, entity names, error messages,
+logical conditionals, and causal chains. Never hallucinate. Output ONLY the summary.
