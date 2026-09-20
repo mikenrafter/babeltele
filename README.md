@@ -17,6 +17,21 @@ compaction hook, proxy prompt injection, and optional Hermes dialect support.
 The API key file is configurable with `v0id.babeltele.apiKeyFile`; the CLI
 also accepts `BABELTELE_API_KEY` or `OPENAI_API_KEY`.
 
+## Agent hook support
+
+BabelTele supports compaction instruction delivery for all three agent
+harnesses:
+
+- Claude Code: `PreCompact`, using the local-command stdout channel.
+- Codex: `SessionStart` with `source: compact`, using
+  `hookSpecificOutput.additionalContext` after compaction.
+- Cursor: native `preCompact`, using Cursor's `user_message` response.
+
+The shared hook is
+`assets/babeltele-compact-inject.sh`. It selects the response format from the
+incoming hook payload; the harness-specific hook configuration remains the
+responsibility of the integration that installs it.
+
 ## Nix
 
 ```nix
