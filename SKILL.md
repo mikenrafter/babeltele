@@ -12,14 +12,11 @@ BabelTele is machine-readable notation any capable LLM decodes without a codeboo
 
 ## Compaction (automatic)
 
-On `/compact` or auto-compaction, global PreCompact hooks inject BabelTele
-summarization instructions into the compaction model:
-
-- **Claude Code** — PreCompact stdout (`~/.claude/settings.json`)
-- **Cursor** — preCompact hook (`~/.cursor/hooks.json`; harness is observational)
-
-Prompt source: `~/.config/babeltele/compact-prompt.txt` (installed by the NixOS module).
-No sidecar files. The compaction summary itself should be BabelTele notation.
+On `/compact` or auto-compaction, the harness's compaction hook (installed by
+the host's agent integration, not by BabelTele) injects BabelTele summarization
+instructions into the compaction model. The rule file
+(`~/.claude/rules/babeltele.md` and equivalents) carries the same rules into
+every session. No sidecar files. The compaction summary itself should be BabelTele notation.
 
 ## CLI (ad-hoc / scripts / Hermes)
 

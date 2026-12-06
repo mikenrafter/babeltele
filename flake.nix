@@ -1,5 +1,5 @@
 {
-  description = "BabelTele context compression CLI and NixOS integration";
+  description = "BabelTele notation: compaction prompts, rule, hook and CLI";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -10,22 +10,8 @@
     in {
       nixosModules.default = import ./nix/module.nix;
 
-      packages = forEachSystem (system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-          evaluated = nixpkgs.lib.nixosSystem {
-            inherit system;
-            modules = [
-              self.nixosModules.default
-              { v0id.babeltele.enable = true; }
-            ];
-          };
-          babeltele = nixpkgs.lib.findFirst
-            (pkg: nixpkgs.lib.hasPrefix "babeltele" (pkg.name or ""))
-            (throw "BabelTele package was not found in the module")
-            evaluated.config.environment.systemPackages;
-        in {
-          default = babeltele;
-        });
+      packages = forEachSystem (system: {
+        default = nixpkgs.legacyPackages.${system}.callPackage ./nix/package.nix { };
+      });
     };
 }

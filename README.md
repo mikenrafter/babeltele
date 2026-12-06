@@ -12,10 +12,11 @@ babeltele transcript SESSION_ID
 babeltele prompt --type compact
 ```
 
-The NixOS module installs the CLI and, when enabled, provides the user rules,
-compaction hook, proxy prompt injection, and optional Hermes dialect support.
-The API key file is configurable with `v0id.babeltele.apiKeyFile`; the CLI
-also accepts `BABELTELE_API_KEY` or `OPENAI_API_KEY`.
+The NixOS module installs the CLI, links the compaction rule
+(`assets/prompts/rule.md`) into the Claude Code, Cursor and Copilot CLI rule
+locations. It does not write any harness hook configuration. The API key file is configurable with
+`v0id.babeltele.apiKeyFile`; the CLI also accepts `BABELTELE_API_KEY` or
+`OPENAI_API_KEY`.
 
 ## Agent hook support
 
@@ -46,5 +47,5 @@ v0id.babeltele = {
 };
 ```
 
-The flake exports `packages.x86_64-linux.default` and
-`nixosModules.default`.
+The flake exports `packages.<system>.default` (the CLI, built from
+`bin/babeltele.py`) and `nixosModules.default`.
